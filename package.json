@@ -1,0 +1,74 @@
+{
+  "name": "app-electron",
+  "version": "1.1.7",
+  "description": "以逸待考 IdleAce — AI 智能学习助手，支持题库导入、每日刷题、错题复习",
+  "author": "IdleAce",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/review-utils.test.js test/daily-card-plan.test.js test/review-queue-utils.test.js",
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "mammoth": "^1.12.0",
+    "node-pptx-parser": "^1.0.1",
+    "pdf-parse": "^2.4.5",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "build": {
+    "appId": "com.idleace.desktop",
+    "productName": "IdleAce",
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!docs/**",
+      "!.git/**",
+      "!.cursor/**",
+      "!node_modules/.cache/**",
+      "!node_modules/@napi-rs/**/*.map",
+      "!.env*",
+      "!data/**",
+      "!deploy/**",
+      "!scripts/**",
+      "!test/**"
+    ],
+    "asarUnpack": ["assets/about.html", "assets/invite.html", "assets/feedback.html"],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "runAfterFinish": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": ["zh-CN"],
+      "shortcutName": "以逸待考",
+      "menuCategory": "IdleAce",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${productName}-${version}-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}-Portable.${ext}"
+    }
+  }
+}

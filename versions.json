@@ -1,0 +1,13 @@
+{
+  "platforms": {
+    "win32": {
+      "releaseDate": "2026-06-08",
+      "url": "http://154.8.151.225/releases/IdleAce-1.1.7-x64-Setup.exe",
+      "version": "1.1.7",
+      "size": 125436231,
+      "notes": "修复补卡生成错乱/反馈失败/历史模考重做异常/日历选中无反馈/HTML页面无法打开（asarUnpack）"
+    }
+  },
+  "minRequired": "1.1.0",
+  "latest": "1.1.7"
+}

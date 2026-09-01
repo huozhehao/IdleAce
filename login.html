@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>以逸待考 - 登录</title>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('app-theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch(e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/theme.css" />
+    <link rel="stylesheet" href="./assets/ui-kit.css" />
+    <style>
+      body {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-card {
+        position: relative;
+        z-index: 1;
+        width: 400px;
+        padding: 40px 36px;
+        border-radius: 16px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+      }
+      html[data-theme="dark"] .login-card { background: rgba(30,34,53,0.85); border: 1px solid rgba(255,255,255,0.08); }
+      html[data-theme="light"] .login-card { background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.06); }
+      .brand {
+        text-align: center;
+        margin-bottom: 28px;
+        font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', '宋体', serif;
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #3b82f6, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .tabs { display: flex; margin-bottom: 24px; border-radius: 8px; overflow: hidden; }
+      html[data-theme="dark"] .tabs { background: rgba(0,0,0,0.3); }
+      html[data-theme="light"] .tabs { background: rgba(0,0,0,0.05); }
+      .tab-btn {
+        flex: 1; padding: 10px; border: none; cursor: pointer; font-size: 15px; font-weight: 600;
+        transition: all 0.2s; background: transparent;
+      }
+      html[data-theme="dark"] .tab-btn { color: #9ca3af; }
+      html[data-theme="light"] .tab-btn { color: #6b7280; }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        color: #fff;
+      }
+      .form-group { margin-bottom: 18px; }
+      .form-group label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; opacity: 0.8; }
+      .form-group input {
+        width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid; font-size: 15px;
+        outline: none; transition: border 0.2s;
+      }
+      html[data-theme="dark"] .form-group input {
+        background: rgba(0,0,0,0.25); color: #e5e7eb; border-color: rgba(255,255,255,0.1);
+      }
+      html[data-theme="light"] .form-group input {
+        background: rgba(0,0,0,0.03); color: #1a1a2e; border-color: rgba(0,0,0,0.12);
+      }
+      .form-group input:focus { border-color: #8b5cf6; }
+      .submit-btn {
+        width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: 700;
+        cursor: pointer; color: #fff; transition: opacity 0.2s, transform 0.1s;
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      }
+      .submit-btn:hover { opacity: 0.9; }
+      .submit-btn:active { transform: scale(0.98); }
+      .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .error-msg {
+        margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none;
+      }
+      html[data-theme="dark"] .error-msg { background: rgba(239,68,68,0.15); color: #fca5a5; }
+      html[data-theme="light"] .error-msg { background: rgba(239,68,68,0.1); color: #dc2626; }
+      .error-msg.visible { display: block; }
+      .hidden { display: none !important; }
+      .offline-note {
+        margin-top: 16px; text-align: center; font-size: 12px; opacity: 0.5; display: none;
+      }
+      .offline-note.visible { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <div class="brand">以逸待考 IdleAce</div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login">登录</button>
+        <button class="tab-btn" id="tab-register">注册</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="login-username" placeholder="请输入用户名" autocomplete="username" maxlength="32" />
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="login-password" placeholder="请输入密码" autocomplete="current-password" />
+        </div>
+        <div style="text-align:right; margin-bottom:12px;">
+          <a href="#" id="forgot-pw-link" style="font-size:13px; color:#8b5cf6; text-decoration:none;">忘记密码？</a>
+        </div>
+        <button type="submit" class="submit-btn" id="login-submit">登 录</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="reg-username" placeholder="2-32个字符" autocomplete="username" maxlength="32" />
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="reg-password" placeholder="至少6位" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label>确认密码</label>
+          <input type="password" id="reg-password2" placeholder="再次输入密码" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label>邮箱 <span style="font-weight:400;font-size:12px;opacity:0.6;">（选填，用于找回密码）</span></label>
+          <input type="email" id="reg-email" placeholder="填写邮箱可在忘记密码时找回" autocomplete="email" maxlength="128" />
+        </div>
+        <button type="submit" class="submit-btn" id="reg-submit">注 册</button>
+      </form>
+
+      <form id="forgot-pw-form" class="hidden">
+        <p style="font-size:13px;opacity:0.7;margin-bottom:18px;">输入注册时填写的邮箱，获取验证码重置密码</p>
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" id="fp-email" placeholder="请输入注册邮箱" autocomplete="email" maxlength="128" />
+        </div>
+        <div id="fp-step2" class="hidden">
+          <div class="form-group">
+            <label>验证码</label>
+            <input type="text" id="fp-code" placeholder="请输入6位验证码" maxlength="6" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>新密码</label>
+            <input type="password" id="fp-password" placeholder="至少6位" autocomplete="new-password" />
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="fp-submit">发送验证码</button>
+        <div style="text-align:center; margin-top:12px;">
+          <a href="#" id="fp-back" style="font-size:13px; color:#8b5cf6;">返回登录</a>
+        </div>
+      </form>
+
+      <div class="error-msg" id="error-msg"></div>
+      <div class="offline-note" id="offline-note">当前处于离线模式</div>
+    </div>
+
+    <script src="login-renderer.js"></script>
+  </body>
+</html>

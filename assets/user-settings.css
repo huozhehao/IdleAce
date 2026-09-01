@@ -1,0 +1,110 @@
+.us-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid;
+  margin-bottom: 20px;
+}
+html[data-theme="dark"] .us-tabs { border-color: rgba(255,255,255,0.08); }
+html[data-theme="light"] .us-tabs { border-color: rgba(0,0,0,0.08); }
+
+.us-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+}
+html[data-theme="dark"] .us-tab { color: #9ca3af; }
+html[data-theme="light"] .us-tab { color: #6b7280; }
+.us-tab.active {
+  color: #8b5cf6;
+  border-bottom-color: #8b5cf6;
+}
+.us-tab:hover { opacity: 0.8; }
+
+.us-body { min-height: 160px; }
+
+.us-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.us-subtitle {
+  font-size: 12px;
+  opacity: 0.5;
+  margin: 0 0 14px;
+}
+
+.us-field { margin-bottom: 14px; }
+.us-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.us-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] .us-field input {
+  background: rgba(0,0,0,0.25);
+  color: #e5e7eb;
+  border-color: rgba(255,255,255,0.1);
+}
+html[data-theme="light"] .us-field input {
+  background: rgba(0,0,0,0.03);
+  color: #1a1a2e;
+  border-color: rgba(0,0,0,0.12);
+}
+.us-field input:focus { border-color: #8b5cf6; }
+
+.us-submit-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+.us-submit-btn:hover { opacity: 0.9; }
+.us-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.us-close-btn {
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: 1px solid;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+html[data-theme="dark"] .us-close-btn {
+  color: #9ca3af;
+  border-color: rgba(255,255,255,0.12);
+}
+html[data-theme="light"] .us-close-btn {
+  color: #6b7280;
+  border-color: rgba(0,0,0,0.12);
+}
+.us-close-btn:hover {
+  opacity: 0.8;
+}

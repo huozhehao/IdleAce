@@ -1,0 +1,86 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  openExternalFile: (filePath) => ipcRenderer.invoke('openExternalFile', filePath),
+  courses: {
+    list: () => ipcRenderer.invoke('courses:list'),
+    create: (payload) => ipcRenderer.invoke('courses:create', payload),
+    update: (payload) => ipcRenderer.invoke('courses:update', payload),
+    delete: (courseId) => ipcRenderer.invoke('courses:delete', courseId),
+    togglePin: (courseId) => ipcRenderer.invoke('courses:togglePin', courseId),
+  },
+  materials: {
+    chooseFiles: () => ipcRenderer.invoke('materials:chooseFiles'),
+    importFiles: (payload) => ipcRenderer.invoke('materials:importFiles', payload),
+    listByCourse: (courseId) => ipcRenderer.invoke('materials:listByCourse', courseId),
+    rename: (payload) => ipcRenderer.invoke('materials:rename', payload),
+    delete: (materialId) => ipcRenderer.invoke('materials:delete', materialId),
+  },
+  knowledgeGraph: {
+    generate: (materialId) => ipcRenderer.invoke('knowledgeGraph:generate', materialId),
+    getOutline: (materialId) => ipcRenderer.invoke('knowledgeGraph:get', materialId),
+    get: (materialId) => ipcRenderer.invoke('knowledgeGraph:get', materialId),
+  },
+  chat: {
+    ask: (payload) => ipcRenderer.invoke('chat:ask', payload),
+    listSessions: (payload) => ipcRenderer.invoke('chat:sessions:list', payload),
+    createSession: (payload) => ipcRenderer.invoke('chat:sessions:create', payload),
+    deleteSession: (payload) => ipcRenderer.invoke('chat:sessions:delete', payload),
+    rename: (payload) => ipcRenderer.invoke('chat:sessions:rename', payload),
+    listMessages: (payload) => ipcRenderer.invoke('chat:messages:list', payload),
+  },
+  ai: {
+    listModels: () => ipcRenderer.invoke('ai:model:list'),
+    getModel: () => ipcRenderer.invoke('ai:model:get'),
+    setModel: (payload) => ipcRenderer.invoke('ai:model:set', payload),
+  },
+  cards: {
+    listDue: (payload) => ipcRenderer.invoke('cards:listDue', payload),
+    review: (payload) => ipcRenderer.invoke('cards:review', payload),
+    ensureDailyGenerated: (payload) => ipcRenderer.invoke('cards:ensureDailyGenerated', payload),
+    listAll: (payload) => ipcRenderer.invoke('cards:listAll', payload),
+    delete: (payload) => ipcRenderer.invoke('cards:delete', payload),
+    clearAll: (payload) => ipcRenderer.invoke('cards:clearAll', payload),
+  },
+  exam: {
+    generate: (payload) => ipcRenderer.invoke('exam:generate', payload),
+    submit: (payload) => ipcRenderer.invoke('exam:submit', payload),
+    listAttempts: (payload) => ipcRenderer.invoke('exam:listAttempts', payload),
+    getPaper: (payload) => ipcRenderer.invoke('exam:getPaper', payload),
+    deletePaper: (payload) => ipcRenderer.invoke('exam:deletePaper', payload),
+  },
+  exams: {
+    list: (payload) => ipcRenderer.invoke('exams:list', payload),
+    create: (payload) => ipcRenderer.invoke('exams:create', payload),
+    update: (payload) => ipcRenderer.invoke('exams:update', payload),
+    delete: (payload) => ipcRenderer.invoke('exams:delete', payload),
+    archive: (payload) => ipcRenderer.invoke('exams:archive', payload),
+    getActivePlan: (payload) => ipcRenderer.invoke('exams:getActivePlan', payload),
+    getAllPlans: () => ipcRenderer.invoke('exams:getAllPlans'),
+  },
+  theme: {
+    get: () => ipcRenderer.invoke('theme:get'),
+    onChanged: (callback) => ipcRenderer.on('theme:changed', (_event, theme) => callback(theme)),
+  },
+  auth: {
+    login: (payload) => ipcRenderer.invoke('auth:login', payload),
+    register: (payload) => ipcRenderer.invoke('auth:register', payload),
+    getMachineId: () => ipcRenderer.invoke('auth:getMachineId'),
+    forgotPassword: (payload) => ipcRenderer.invoke('auth:forgotPassword', payload),
+    resetPassword: (payload) => ipcRenderer.invoke('auth:resetPassword', payload),
+    logout: () => ipcRenderer.invoke('auth:logout'),
+    checkSession: () => ipcRenderer.invoke('auth:checkSession'),
+    getCurrentUser: () => ipcRenderer.invoke('auth:getCurrentUser'),
+    changeUsername: (payload) => ipcRenderer.invoke('auth:changeUsername', payload),
+    changePassword: (payload) => ipcRenderer.invoke('auth:changePassword', payload),
+    changeEmail: (payload) => ipcRenderer.invoke('auth:changeEmail', payload),
+  },
+  update: {
+    check: () => ipcRenderer.invoke('update:check'),
+    downloadInstall: () => ipcRenderer.invoke('update:download-install'),
+    onStatus: (callback) => ipcRenderer.on('update:status', (_event, status) => callback(status)),
+  },
+  feedback: {
+    send: (payload) => ipcRenderer.invoke('feedback:send', payload),
+  },
+});

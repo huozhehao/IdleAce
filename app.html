@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>以逸待考 IdleAce</title>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('app-theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch(e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/theme.css" />
+    <link rel="stylesheet" href="./assets/header.css" />
+    <link rel="stylesheet" href="./assets/ui-kit.css" />
+    <link rel="stylesheet" href="./assets/user-settings.css" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <div data-app-header="course-manager"></div>
+    <div id="app-content-container"></div>
+
+    <script src="./assets/theme-init.js"></script>
+    <script src="./assets/header.js"></script>
+    <script src="./assets/ui-kit.js"></script>
+    <script src="./assets/auth-guard.js"></script>
+    <script src="./assets/user-settings.js"></script>
+    <script src="./router.js"></script>
+
+    <div id="version-bar" style="position:fixed;bottom:0;right:0;padding:4px 12px;font-size:11px;opacity:0.4;z-index:99;cursor:pointer;" onclick="checkForUpdate()">v1.0.0</div>
+    <script>
+      async function checkForUpdate() {
+        try {
+          var r = await window.electronAPI.update.check();
+          if (r.updateAvailable) {
+            var ok = await window.ukConfirm({
+              title: '发现新版本 ' + r.latestVersion,
+              body: '是否下载并安装更新？',
+              okText: '下载更新',
+            });
+            if (ok) window.electronAPI.update.downloadInstall();
+          } else {
+            window.ukToast('已是最新版本 v' + r.currentVersion, 'info');
+          }
+        } catch (e) {
+          window.ukAlert('检查更新失败');
+        }
+      }
+      window.electronAPI.update.onStatus(function(s) {
+        var bar = document.getElementById('version-bar');
+        if (!bar) return;
+        if (s.state === 'available') {
+          bar.textContent = '更新 v' + s.latestVersion + ' (点击下载)'; bar.style.opacity = '0.9'; bar.style.color = '#f59e0b'; bar.style.cursor = 'pointer';
+          var notes = s.releaseNotes ? '\n\n更新内容：\n' + s.releaseNotes : '';
+          window.ukConfirm({
+            title: '发现新版本 v' + s.latestVersion,
+            body: '当前版本 v' + s.currentVersion + '，是否下载并安装更新？' + notes,
+            okText: '下载更新',
+          }).then(function(ok) {
+            if (ok) window.electronAPI.update.downloadInstall();
+          });
+        } else if (s.state === 'downloading') { bar.textContent = '下载中 ' + s.percent + '%'; bar.style.opacity = '0.9'; }
+      });
+      // Show actual version from updater check result
+      window.electronAPI.update.check().then(function(r) {
+        var bar = document.getElementById('version-bar');
+        if (!bar) return;
+        if (r && r.updateAvailable) {
+          bar.textContent = '更新 v' + r.latestVersion + ' (点击下载)';
+          bar.style.opacity = '0.9'; bar.style.color = '#f59e0b'; bar.style.cursor = 'pointer';
+        } else if (r && r.currentVersion) {
+          bar.textContent = 'v' + r.currentVersion;
+        }
+      }).catch(function(){});
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4a574"/>
+      <stop offset="100%" stop-color="#b8865a"/>
+    </linearGradient>
+    <linearGradient id="blanketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a3728"/>
+      <stop offset="100%" stop-color="#2d1f14"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="36" fill="url(#bgGrad)"/>
+  <g fill="url(#bedGrad)">
+    <rect x="40" y="100" width="16" height="84" rx="4"/>
+    <rect x="40" y="164" width="176" height="12" rx="4"/>
+    <rect x="200" y="148" width="16" height="36" rx="4"/>
+    <rect x="44" y="176" width="10" height="24" rx="3"/>
+    <rect x="202" y="176" width="10" height="24" rx="3"/>
+  </g>
+  <rect x="56" y="148" width="144" height="20" rx="4" fill="#f1f5f9"/>
+  <ellipse cx="72" cy="138" rx="22" ry="11" fill="#e2e8f0"/>
+
+  <path d="M68 140 Q106 120 142 120 Q186 120 202 136 L202 150 Q142 152 68 150 Z" fill="url(#blanketGrad)"/>
+  <ellipse cx="66" cy="132" rx="14" ry="12" fill="url(#hairGrad)"/>
+
+  <circle cx="192" cy="56" r="24" fill="#fef3c7" opacity="0.6"/>
+  <circle cx="183" cy="47" r="20" fill="url(#bgGrad)"/>
+  
+  <text x="96" y="110" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="300" fill="#fef3c7">z</text>
+  <text x="114" y="98" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="300" fill="#fef3c7">z</text>
+  <text x="130" y="88" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="300" fill="#fef3c7">z</text>
+</svg>

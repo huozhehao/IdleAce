@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<title>以逸待考 IdleAce — 内测邀请</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0b0f1a;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  .aurora { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .aurora .orb {
+    position:absolute; border-radius:50%; filter:blur(80px); opacity:0.18;
+    animation-timing-function:ease-in-out; animation-iteration-count:infinite;
+  }
+  .orb-1 { width:500px; height:500px; top:-15%; left:25%; background:#3b82f6; animation:drift1 9s infinite; }
+  .orb-2 { width:400px; height:400px; bottom:-10%; right:15%; background:#8b5cf6; animation:drift2 11s infinite; }
+  .orb-3 { width:350px; height:350px; top:40%; left:-10%; background:#ec4899; animation:drift3 13s infinite; }
+  @keyframes drift1 { 0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-40px)} }
+  @keyframes drift2 { 0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,30px)} }
+  @keyframes drift3 { 0%,100%{transform:translate(0,0)}50%{transform:translate(40px,20px)} }
+
+  .container { position:relative; z-index:1; max-width:420px; margin:0 auto; padding:40px 20px; }
+
+  .hero { text-align:center; margin-bottom:36px; }
+  .hero .icon { width:72px; height:72px; margin-bottom:14px; filter:drop-shadow(0 4px 16px rgba(59,130,246,0.3)); }
+  .hero .h1 {
+    font-size:28px; font-weight:900; line-height:1.4; letter-spacing:1px;
+    background:linear-gradient(135deg,#f9a8d4,#c4b5fd,#93c5fd,#67e8f9);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .hero .h2 { margin-top:6px; font-size:16px; color:#94a3b8; letter-spacing:.5px; }
+  .hero .h2 span { color:#fbbf24; font-weight:700; }
+
+  .modules { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+  .mod {
+    position:relative; overflow:hidden;
+    background:rgba(30,41,59,0.55); border:1px solid rgba(148,163,184,0.1);
+    border-radius:14px; padding:16px 18px;
+    transition:transform .3s,border-color .3s,box-shadow .3s;
+  }
+  .mod:hover { transform:translateY(-3px); border-color:rgba(96,165,250,0.35); box-shadow:0 8px 30px rgba(37,99,235,0.12); }
+  .mod-top { display:flex; align-items:center; gap:12px; }
+  .mod-icon {
+    width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:21px; flex-shrink:0;
+  }
+  .mod-icon.c1 { background:rgba(59,130,246,0.18); color:#60a5fa; }
+  .mod-icon.c2 { background:rgba(139,92,246,0.18); color:#a78bfa; }
+  .mod-icon.c3 { background:rgba(236,72,153,0.18); color:#f472b6; }
+  .mod-icon.c4 { background:rgba(16,185,129,0.18); color:#34d399; }
+  .mod-icon.c5 { background:rgba(245,158,11,0.18); color:#fbbf24; }
+  .mod h3 { font-size:17px; font-weight:700; color:#f1f5f9; }
+  .mod .hook { font-size:14px; color:#fbbf24; font-weight:600; margin-top:2px; }
+
+  .invite {
+    text-align:center; margin-bottom:28px; padding:32px 20px;
+    background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(139,92,246,0.10));
+    border:1.5px solid rgba(96,165,250,0.4);
+    border-radius:16px;
+    box-shadow:0 0 40px rgba(59,130,246,0.12),inset 0 0 40px rgba(59,130,246,0.04);
+    animation:invitePulse 3s ease-in-out infinite;
+  }
+  @keyframes invitePulse {
+    0%,100%{border-color:rgba(96,165,250,0.4);box-shadow:0 0 40px rgba(59,130,246,0.12),inset 0 0 40px rgba(59,130,246,0.04)}
+    50%{border-color:rgba(96,165,250,0.65);box-shadow:0 0 60px rgba(59,130,246,0.22),inset 0 0 50px rgba(59,130,246,0.07)}
+  }
+  .invite .title { font-size:24px; font-weight:800; color:#f1f5f9; margin-bottom:12px; letter-spacing:2px; }
+  .invite .desc { font-size:16px; color:#cbd5e1; line-height:2.3; }
+  .invite .desc em {
+    font-style:normal;
+    background:linear-gradient(135deg,#fbbf24,#f59e0b);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    font-weight:900; font-size:30px;
+  }
+  .invite .tagline { margin-top:18px; font-size:17px; font-weight:700; color:#93c5fd; letter-spacing:1px; }
+
+  .closer { text-align:center; padding:14px 0 0; border-top:1px solid rgba(148,163,184,0.08); }
+  .closer .big {
+    font-size:19px; font-weight:800;
+    background:linear-gradient(135deg,#93c5fd,#a78bfa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .closer .sub { font-size:12px; color:#64748b; margin-top:6px; }
+
+  .fade { opacity:0; animation:fadeUp .6s ease forwards; }
+  .fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}
+  .fade:nth-child(4){animation-delay:.24s}.fade:nth-child(5){animation-delay:.32s}
+  .fade:nth-child(6){animation-delay:.40s}.fade:nth-child(7){animation-delay:.48s}
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div class="aurora">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="container">
+  <div class="hero fade">
+    <img class="icon" src="icon.svg" alt="IdleAce" />
+    <div class="h1">学习没劲？期末要挂？<br>如何躺赢？</div>
+    <div class="h2"><span>以逸待考</span> &mdash; 一键帮你解决</div>
+  </div>
+
+  <div class="modules">
+    <div class="mod fade">
+      <div class="mod-top"><div class="mod-icon c1">📚</div><div><h3>课程与资料管理</h3><div class="hook">告别手忙脚乱找文件</div></div></div>
+    </div>
+    <div class="mod fade">
+      <div class="mod-top"><div class="mod-icon c2">🧠</div><div><h3>知识图谱</h3><div class="hook">一本书秒变一张思维导图</div></div></div>
+    </div>
+    <div class="mod fade">
+      <div class="mod-top"><div class="mod-icon c3">🤖</div><div><h3>AI 伴读</h3><div class="hook">基于你的资料精准问答，绝不胡说</div></div></div>
+    </div>
+    <div class="mod fade">
+      <div class="mod-top"><div class="mod-icon c4">📝</div><div><h3>模考练兵场</h3><div class="hook">AI 出题 AI 改，连错题都帮你记住</div></div></div>
+    </div>
+    <div class="mod fade">
+      <div class="mod-top"><div class="mod-icon c5">🔄</div><div><h3>今日复习</h3><div class="hook">输入考试日期，每天复习什么全帮你排好</div></div></div>
+    </div>
+  </div>
+
+  <div class="invite fade">
+    <div class="title">现诚邀您参与内测</div>
+    <div class="desc">
+      第一批躺赢的人已经就位<br>
+      仅开放 <em>10</em> 个内测名额，先到先躺
+    </div>
+    <div class="tagline">躺，是一种态度。赢，是一种结果。</div>
+  </div>
+
+  <div class="closer fade">
+    <div class="big">以逸待考</div>
+    <div class="sub">v1.1.6 &middot; AI 驱动的智能学习伴侣</div>
+  </div>
+</div>
+</body>
+</html>
